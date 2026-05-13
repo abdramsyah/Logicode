@@ -1,0 +1,1 @@
+alter table orders add column pending_transaction_id int8;

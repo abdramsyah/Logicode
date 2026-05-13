@@ -1,0 +1,2 @@
+DROP TABLE provider_merchants;
+DROP TYPE provider_merchants_statuses;

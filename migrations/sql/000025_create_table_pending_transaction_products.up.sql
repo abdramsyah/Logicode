@@ -1,0 +1,20 @@
+CREATE TABLE public.pending_transaction_products (
+    id bigserial NOT NULL,
+    pending_transaction_id int8 NOT NULL,
+    item_code varchar(50) NOT NULL,
+    barcode varchar(50) NOT NULL,
+    item_short_name varchar(150) NOT NULL,
+    item_long_name varchar(255) NOT NULL,
+    sales_unit varchar(50) NOT NULL,
+    tax_category varchar(50) NOT NULL,
+    tax_value int8 NOT NULL,
+    selling_price numeric(12, 2) DEFAULT 0 NOT NULL,
+    discount_type varchar(50) NULL,
+    discount_price numeric(12, 2) DEFAULT 0 NOT NULL,
+    qty numeric(6, 3) NOT NULL,
+    total_price numeric(12, 2) DEFAULT 0 NOT NULL,
+    total_discount numeric(12, 2) DEFAULT 0 NULL,
+    total_tax numeric(12, 2) DEFAULT 0 NULL,
+    CONSTRAINT pending_transaction_products_pkey PRIMARY KEY (id),
+    CONSTRAINT pending_transaction_products_fk FOREIGN KEY (pending_transaction_id) REFERENCES public.pending_transactions(id) ON DELETE RESTRICT ON UPDATE RESTRICT
+);

@@ -1,0 +1,3 @@
+DROP TABLE public.pending_transactions;
+DROP TYPE pending_transactions_statuses;
+DROP TYPE pending_transactions_callback_statuses;

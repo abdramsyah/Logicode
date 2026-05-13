@@ -1,0 +1,1 @@
+DROP TABLE public.forgot_passwords;

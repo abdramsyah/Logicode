@@ -1,0 +1,2 @@
+DROP TABLE IF EXISTS otps;
+DROP TYPE IF EXISTS otp_statuses;

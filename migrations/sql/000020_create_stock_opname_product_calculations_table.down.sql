@@ -1,0 +1,3 @@
+DROP TABLE stock_opname_product_calculations;
+DROP TYPE stock_opname_product_calculations_sessions;
+DROP TYPE stock_opname_product_calculations_location;

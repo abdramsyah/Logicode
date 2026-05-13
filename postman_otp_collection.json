@@ -1,0 +1,215 @@
+{
+  "info": {
+    "name": "POS BE - OTP Flow",
+    "_postman_id": "1a4f8e44-3b74-4b77-9b95-52ca3be9f9b1",
+    "description": "OTP request and validate flow for POS BE API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Request OTP",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "try {",
+              "  var json = pm.response.json();",
+              "  var otp = json && json.data && json.data.otp ? json.data.otp : null;",
+              "  var userId = json && json.data && json.data.user_id ? json.data.user_id : null;",
+              "  if (otp) pm.collectionVariables.set('otp_code', otp);",
+              "  if (userId) pm.collectionVariables.set('user_id', userId);",
+              "} catch (e) {}"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"{{user_id}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/otp/request",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "otp",
+            "request"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "2. Validate OTP (Success)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"{{user_id}}\",\n  \"otp\": \"{{otp_code}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/otp/validate",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "otp",
+            "validate"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "3. Validate OTP (invalid_otp)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"{{user_id}}\",\n  \"otp\": \"000000\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/otp/validate",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "otp",
+            "validate"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "4. Validate OTP (otp_not_found)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"UserBelumAdaOTP\",\n  \"otp\": \"123456\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/otp/validate",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "otp",
+            "validate"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "5. Validate OTP Again (otp_already_validated)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"{{user_id}}\",\n  \"otp\": \"{{otp_code}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/otp/validate",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "otp",
+            "validate"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "6. Validate OTP After 2 Minutes (otp_expired)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"user_id\": \"{{user_id}}\",\n  \"otp\": \"{{otp_code}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/v1/otp/validate",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "otp",
+            "validate"
+          ]
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "user_id",
+      "value": "Robert"
+    },
+    {
+      "key": "otp_code",
+      "value": ""
+    }
+  ]
+}

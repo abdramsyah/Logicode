@@ -1,0 +1,1 @@
+ALTER TABLE provider_merchants DROP COLUMN additional_data;

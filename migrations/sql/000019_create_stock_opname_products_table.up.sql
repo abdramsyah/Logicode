@@ -1,0 +1,22 @@
+CREATE TABLE stock_opname_products (
+    id bigserial NOT NULL,
+    org_code varchar(10) NOT NULL,
+    stock_opname_id int8 NOT NULL,
+    item_code varchar(50) NOT NULL,
+    barcode varchar(50) NOT NULL,
+    item_short_name varchar(150) NOT NULL,
+    item_long_name varchar(255) NOT NULL,
+    sales_unit varchar(50) NOT NULL,
+    selling_price numeric(12,2) NOT NULL DEFAULT 0,
+    stock_iretail_display numeric(7, 3) NULL,
+    stock_iretail_storage numeric(7, 3) NULL,
+    stock_iretail_online numeric(7, 3) NULL,
+    department varchar(50) NOT NULL,
+    stock_first_calculation_display numeric(7,3) DEFAULT 0,
+    stock_first_calculation_storage numeric(7,3) DEFAULT 0,
+    stock_first_calculation_online numeric(7,3) DEFAULT 0,
+    stock_second_calculation_display numeric(7,3) DEFAULT 0,
+    stock_second_calculation_storage numeric(7,3) DEFAULT 0,
+    stock_second_calculation_online numeric(7,3) DEFAULT 0,
+    CONSTRAINT stock_opname_products_pkey PRIMARY KEY (id)
+);

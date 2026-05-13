@@ -1,0 +1,1 @@
+ALTER TABLE provider_merchants ADD COLUMN additional_data varchar(60);

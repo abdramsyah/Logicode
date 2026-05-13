@@ -1,0 +1,1 @@
+alter table orders drop column pending_transaction_id;

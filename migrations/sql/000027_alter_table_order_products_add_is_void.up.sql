@@ -1,0 +1,1 @@
+alter table order_products add column is_void bool default false;
